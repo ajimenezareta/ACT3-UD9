@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operación Economía 2030</title>
+<style>
+:root{--bg1:#153b2e;--bg2:#2d7654;--panel:#fbfff9;--ink:#203b31;--gold:#ffd45b;--cyan:#70dfe7;--green:#27ae68;--red:#e65b66;--soft:#d8eadf}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Trebuchet MS",Arial,sans-serif}
+body{color:#fff;background:radial-gradient(circle at 15% 20%,rgba(255,255,255,.15) 0 2px,transparent 3px),radial-gradient(circle at 83% 24%,rgba(255,255,255,.11) 0 2px,transparent 3px),linear-gradient(150deg,var(--bg1),var(--bg2))}
+.shape{position:fixed;z-index:0;border-radius:50%;opacity:.12;background:#c7f2d8}.s1{width:230px;height:230px;left:-80px;bottom:-75px}.s2{width:310px;height:310px;right:-100px;top:-120px}
+.app{width:min(1180px,96vw);height:min(720px,94vh);margin:3vh auto;display:grid;grid-template-rows:auto 1fr auto;gap:12px;position:relative;z-index:2}
+header{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.brand{display:flex;align-items:center;gap:14px}
+.logo{width:66px;height:66px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe372,#ffb340);color:#203b31;font-size:38px;box-shadow:0 7px 0 rgba(0,0,0,.22);transform:rotate(-3deg)}
+h1{margin:0;font-size:clamp(27px,3vw,43px);line-height:1}.sub{margin:6px 0 0;color:#e5f8ec;font-size:clamp(13px,1.4vw,18px)}
+.status{min-width:305px;padding:11px 15px;border-radius:18px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(7px)}
+.statusrow{display:flex;justify-content:space-between;gap:16px;font-weight:900;margin-bottom:8px}.bar{height:12px;border-radius:999px;background:rgba(0,0,0,.24);overflow:hidden}.bar div{height:100%;width:0;background:linear-gradient(90deg,#ffe06a,#ffad39);transition:.35s}
+main{min-height:0;display:grid;grid-template-columns:255px 1fr;gap:14px}.side{border-radius:24px;padding:17px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(7px);display:flex;flex-direction:column;justify-content:space-between}
+.agent{text-align:center;font-size:95px;filter:drop-shadow(0 8px 4px rgba(0,0,0,.24));animation:float 3.3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px) rotate(2deg)}}
+.mission,.help{border-radius:16px;background:rgba(8,40,27,.48);padding:13px;line-height:1.38}.mission{font-size:15px}.help{font-size:13px;color:#e6f8ed;margin-top:12px}
+.panel{min-height:0;position:relative;overflow:hidden;border-radius:27px;background:var(--panel);color:var(--ink);box-shadow:0 13px 0 rgba(4,28,18,.28);padding:clamp(18px,2.3vw,32px);display:flex;flex-direction:column;justify-content:center}
+.panel:before{content:"";position:absolute;right:-65px;top:-70px;width:195px;height:195px;border-radius:50%;background:rgba(112,223,231,.18)}
+.level{width:max-content;max-width:92%;padding:7px 13px;border-radius:999px;background:#e7f8ec;color:#2e6b4c;font-size:14px;font-weight:900;margin-bottom:10px}
+.title{margin:0 0 7px;font-size:clamp(24px,2.7vw,36px);line-height:1.08}.instructions{margin:0 0 16px;color:#5a7267;font-size:15px;line-height:1.35}
+button{font:inherit;border:0;cursor:pointer}
+.budget{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:stretch}.wallet{border-radius:18px;background:#eaf8ee;padding:16px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.wallet .coins{font-size:48px}.wallet .amount{font-size:31px;font-weight:900;margin-top:4px}.wallet .small{font-size:13px;color:#557265;margin-top:5px}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.product{min-height:105px;border-radius:16px;border:3px solid var(--soft);background:#fff;color:var(--ink);padding:10px;text-align:center;box-shadow:0 4px 0 #b8cdbf;font-weight:900;cursor:pointer}
+.product .emoji{font-size:32px}.product .price{font-size:14px;color:#607669;margin-top:4px}.product.chosen{background:#fff5d5;border-color:#f1bb27}.product.correct{background:#e8fff2;border-color:var(--green)}.product.wrong{background:#fff0f2;border-color:var(--red)}
+.feedback{display:none;margin-top:12px;border-radius:14px;padding:11px 14px;font-weight:900;line-height:1.35}.feedback.show{display:block}.feedback.good{background:#e8fff2;color:#0b7c42}.feedback.bad{background:#fff0f2;color:#9e2738}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}.btn{border-radius:13px;padding:11px 18px;font-weight:900;background:var(--ink);color:#fff;box-shadow:0 4px 0 #0d2119}
+.sequence{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.step{min-height:105px;border-radius:16px;border:3px solid var(--soft);background:#fff;color:var(--ink);padding:10px;text-align:center;font-weight:900;box-shadow:0 4px 0 #b8cdbf;cursor:pointer}
+.step .emoji{font-size:31px}.step.selected{background:#fff5d5;border-color:#f1bb27}.orderbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0 2px}.orderchip{background:#e7f8ec;border:2px solid #b9d7c3;border-radius:12px;padding:8px 10px;font-weight:900}
+.ads{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.adcard{min-height:120px;border-radius:17px;border:3px solid var(--soft);background:#fff;color:var(--ink);padding:11px;text-align:center;font-weight:900;box-shadow:0 4px 0 #b8cdbf;cursor:pointer}
+.adcard .emoji{font-size:34px}.adcard .claim{font-size:14px;color:#5b7268;margin-top:5px;line-height:1.3}.adcard.chosen{background:#fff5d5;border-color:#f1bb27}.adcard.correct{background:#e8fff2;border-color:var(--green)}.adcard.wrong{background:#fff0f2;border-color:var(--red)}
+.market{display:grid;grid-template-columns:1fr 1fr;gap:12px}.basket{background:#eaf8ee;border-radius:18px;padding:14px}.basket h3{margin:0 0 8px;text-align:center}.choicegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.choice{min-height:86px;border-radius:15px;border:3px solid var(--soft);background:#fff;color:var(--ink);padding:9px;text-align:center;font-weight:900;box-shadow:0 4px 0 #b8cdbf;cursor:pointer}.choice .emoji{font-size:29px}.choice.chosen{background:#fff5d5;border-color:#f1bb27}.choice.correct{background:#e8fff2;border-color:var(--green)}.choice.wrong{background:#fff0f2;border-color:var(--red)}
+.summary{background:#eef8ff;border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:center}.summary p{margin:5px 0;font-weight:900}
+.end{text-align:center}.end .big{font-size:86px}.end h2{font-size:clamp(31px,4vw,44px);margin:8px 0}.end p{font-size:18px;line-height:1.45;max-width:710px;margin:0 auto 17px}
+footer{display:flex;justify-content:space-between;align-items:center;color:#e5f8ec;font-size:14px}.smallbtn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.13);color:white;border-radius:11px;padding:8px 12px}
+@media(max-width:820px){.app{height:96vh;margin:2vh auto}header{grid-template-columns:1fr}.status{min-width:0}main{grid-template-columns:1fr}.side{display:none}}
+@media(max-width:600px){.budget,.market{grid-template-columns:1fr}.shop{grid-template-columns:repeat(2,1fr)}.sequence{grid-template-columns:repeat(2,1fr)}.ads{grid-template-columns:1fr}.app{width:97vw}.logo{width:52px;height:52px;font-size:30px}}
+</style>
+</head>
+<body>
+<div class="shape s1"></div><div class="shape s2"></div>
+<div class="app">
+<header>
+<div class="brand"><div class="logo">💶</div><div><h1>Operación Economía 2030</h1><p class="sub">Actividad 3 · UD 9 · Economía y consumo responsable</p></div></div>
+<div class="status"><div class="statusrow"><span id="stageText">Reto 1 de 4</span><span id="scoreText">⭐ 0 · ❤️❤️❤️</span></div><div class="bar"><div id="progress"></div></div></div>
+</header>
+<main>
+<aside class="side">
+<div><div class="agent" id="agent">🧑‍💼</div><div class="mission"><strong>Alerta económica:</strong><br>La Oficina 2030 necesita equilibrar un presupuesto, reconstruir una cadena de producción y detener una campaña de consumo irresponsable.</div></div>
+<div class="help" id="help">Supera los cuatro retos. Aquí tendrás que decidir, ordenar, comparar y justificar.</div>
+</aside>
+<section class="panel" id="panel"></section>
+</main>
+<footer><span>Agentes 2030 · Centro de Economía Responsable</span><button class="smallbtn" onclick="location.reload()">Reiniciar misión</button></footer>
+</div>
+<script>
+let stage=0,score=0,lives=3,selected=[],order=[];
+const panel=document.getElementById("panel"),progress=document.getElementById("progress"),stageText=document.getElementById("stageText"),scoreText=document.getElementById("scoreText"),agent=document.getElementById("agent"),help=document.getElementById("help");
+function update(){stageText.textContent=stage<4?`Reto ${stage+1} de 4`:"Misión completada";progress.style.width=`${Math.min(stage,4)*25}%`;scoreText.textContent=`⭐ ${score} · ${"❤️".repeat(lives)}${"🤍".repeat(3-lives)}`}
+function lose(){lives=Math.max(0,lives-1);update()}
+function nextStage(){stage++;selected=[];order=[];update();render()}
+function feedback(msg,good){const f=document.getElementById("feedback");f.className=`feedback show ${good?"good":"bad"}`;f.innerHTML=msg}
+function render(){if(stage===0)renderBudget();else if(stage===1)renderProduction();else if(stage===2)renderAds();else if(stage===3)renderMarket();else renderEnd()}
+
+const products=[
+{e:"🥖",n:"Alimentos básicos",p:30},{e:"🚌",n:"Transporte",p:20},{e:"📚",n:"Material escolar",p:25},{e:"🎮",n:"Videojuego nuevo",p:45},{e:"👟",n:"Zapatillas de moda",p:40},{e:"🐷",n:"Ahorro",p:25}
+];
+function renderBudget(){
+agent.textContent="🧮";help.textContent="Tienes 100 créditos. Debes cubrir tres necesidades y reservar una parte para el ahorro.";
+panel.innerHTML=`<span class="level">RETO 1 · PRESUPUESTO DE EMERGENCIA</span><h2 class="title">¿Cómo distribuirías 100 créditos?</h2><p class="instructions">Selecciona exactamente cuatro opciones. El presupuesto no puede superar 100 créditos y debe priorizar necesidades.</p><div class="budget"><div class="wallet"><div class="coins">🪙</div><div class="amount" id="amount">0 / 100</div><div class="small">Créditos utilizados</div></div><div class="shop" id="shop"></div></div><div class="feedback" id="feedback"></div><div class="actions"><button class="btn" onclick="checkBudget()">Validar presupuesto</button></div>`;
+const area=document.getElementById("shop");
+products.forEach((x,i)=>{const d=document.createElement("div");d.className="product";d.innerHTML=`<div class="emoji">${x.e}</div><div>${x.n}</div><div class="price">${x.p} créditos</div>`;d.onclick=()=>{d.classList.toggle("chosen");selected=selected.includes(i)?selected.filter(v=>v!==i):[...selected,i];document.getElementById("amount").textContent=`${selected.reduce((s,j)=>s+products[j].p,0)} / 100`};area.appendChild(d)})
+}
+function checkBudget(){
+const total=selected.reduce((s,j)=>s+products[j].p,0),correct=[0,1,2,5],ok=selected.length===4&&total<=100&&correct.every(i=>selected.includes(i));
+document.querySelectorAll(".product").forEach((d,i)=>{if(correct.includes(i))d.classList.add("correct");else if(selected.includes(i))d.classList.add("wrong");d.onclick=null});
+if(ok){score+=6;feedback("✅ Presupuesto equilibrado: cubres alimentación, transporte y material escolar, y reservas una parte para ahorrar.",true)}else{lose();feedback("💡 Una opción equilibrada es: alimentos, transporte, material escolar y ahorro. Total: 100 créditos.",false)}
+update();document.querySelector(".actions").innerHTML=`<button class="btn" onclick="nextStage()">Reconstruir producción ➜</button>`
+}
+
+const production=[{e:"🌾",n:"Producción de materia prima"},{e:"🏭",n:"Transformación"},{e:"🚚",n:"Transporte"},{e:"🏪",n:"Comercio"},{e:"🛒",n:"Consumo"}];
+function renderProduction(){
+agent.textContent="🏭";help.textContent="Pulsa las etapas en el orden correcto, desde la materia prima hasta el consumidor.";
+panel.innerHTML=`<span class="level">RETO 2 · CADENA DE PRODUCCIÓN</span><h2 class="title">Ordena el viaje de un producto</h2><p class="instructions">Selecciona las cinco etapas en el orden en que suelen ocurrir.</p><div class="sequence" id="sequence"></div><div class="orderbar" id="orderbar"></div><div class="feedback" id="feedback"></div><div class="actions"><button class="btn" onclick="resetOrder()">Borrar orden</button><button class="btn" onclick="checkOrder()">Comprobar cadena</button></div>`;
+const area=document.getElementById("sequence"),shuffled=[...production.keys()].sort(()=>Math.random()-.5);
+shuffled.forEach(i=>{const d=document.createElement("div");d.className="step";d.innerHTML=`<div class="emoji">${production[i].e}</div><div>${production[i].n}</div>`;d.onclick=()=>{if(order.includes(i))return;order.push(i);d.classList.add("selected");updateOrderBar()};area.appendChild(d)})
+}
+function updateOrderBar(){document.getElementById("orderbar").innerHTML=order.map((i,p)=>`<span class="orderchip">${p+1}. ${production[i].e} ${production[i].n}</span>`).join("")}
+function resetOrder(){order=[];document.querySelectorAll(".step").forEach(x=>x.classList.remove("selected"));updateOrderBar()}
+function checkOrder(){
+const correct=[0,1,2,3,4],ok=order.length===5&&correct.every((v,i)=>order[i]===v);
+if(ok){score+=6;feedback("✅ Cadena correcta: producción → transformación → transporte → comercio → consumo.",true)}else{lose();feedback("💡 El orden habitual es: materia prima, transformación, transporte, comercio y consumo.",false)}
+update();document.querySelectorAll(".step").forEach(x=>x.onclick=null);document.querySelector(".actions").innerHTML=`<button class="btn" onclick="nextStage()">Analizar publicidad ➜</button>`
+}
+
+const ads=[
+{e:"📱",claim:"«Compra ya: todo el mundo lo tiene»",bad:true},
+{e:"🥤",claim:"«Si lo bebes, serás el mejor del equipo»",bad:true},
+{e:"🧴",claim:"«Producto local, precio y cantidad visibles»",bad:false},
+{e:"👕",claim:"«Solo hoy: si no compras, te arrepentirás»",bad:true}
+];
+function renderAds(){
+agent.textContent="🕵️";help.textContent="Selecciona los mensajes que utilizan presión, exageración o miedo para vender.";
+panel.innerHTML=`<span class="level">RETO 3 · DETECTIVES DE LA PUBLICIDAD</span><h2 class="title">¿Qué anuncios intentan manipularte?</h2><p class="instructions">Selecciona exactamente tres mensajes publicitarios problemáticos.</p><div class="ads" id="ads"></div><div class="feedback" id="feedback"></div><div class="actions"><button class="btn" onclick="checkAds()">Analizar mensajes</button></div>`;
+const area=document.getElementById("ads");
+ads.forEach((x,i)=>{const d=document.createElement("div");d.className="adcard";d.innerHTML=`<div class="emoji">${x.e}</div><div class="claim">${x.claim}</div>`;d.onclick=()=>{d.classList.toggle("chosen");selected=selected.includes(i)?selected.filter(v=>v!==i):[...selected,i]};area.appendChild(d)})
+}
+function checkAds(){
+const correct=ads.map((x,i)=>x.bad?i:null).filter(x=>x!==null),ok=selected.length===3&&correct.every(i=>selected.includes(i));
+document.querySelectorAll(".adcard").forEach((d,i)=>{if(ads[i].bad)d.classList.add("correct");else if(selected.includes(i))d.classList.add("wrong");d.onclick=null});
+if(ok){score+=6;feedback("✅ Has detectado presión social, promesas irreales y miedo a perder una oportunidad.",true)}else{lose();feedback("💡 Son problemáticos los mensajes que usan presión social, promesas exageradas o urgencia artificial.",false)}
+update();document.querySelector(".actions").innerHTML=`<button class="btn" onclick="nextStage()">Abrir mercado responsable ➜</button>`
+}
+
+const marketChoices=[
+{e:"🍎",n:"Manzanas locales",p:12},{e:"🥛",n:"Leche",p:10},{e:"🥦",n:"Verduras de temporada",p:15},{e:"🍬",n:"Bolsa grande de chucherías",p:18},{e:"🧃",n:"Bebida con mucho envase",p:16},{e:"🥖",n:"Pan de comercio cercano",p:8}
+];
+function renderMarket(){
+agent.textContent="🛒";help.textContent="Tienes 45 créditos. Elige cuatro productos necesarios, próximos y con menor impacto.";
+panel.innerHTML=`<span class="level">RETO 4 · MERCADO RESPONSABLE</span><h2 class="title">Prepara una cesta inteligente</h2><p class="instructions">Selecciona exactamente cuatro productos. No puedes superar 45 créditos.</p><div class="market"><div class="basket"><h3>Productos disponibles</h3><div class="choicegrid" id="marketChoices"></div></div><div class="summary"><p>💰 Gasto: <span id="marketTotal">0</span> / 45</p><p>📦 Productos: <span id="marketCount">0</span> / 4</p><p>🌱 Prioriza necesidad, cercanía y menor impacto.</p></div></div><div class="feedback" id="feedback"></div><div class="actions"><button class="btn" onclick="checkMarket()">Cerrar compra</button></div>`;
+const area=document.getElementById("marketChoices");
+marketChoices.forEach((x,i)=>{const d=document.createElement("div");d.className="choice";d.innerHTML=`<div class="emoji">${x.e}</div><div>${x.n}</div><small>${x.p} créditos</small>`;d.onclick=()=>{d.classList.toggle("chosen");selected=selected.includes(i)?selected.filter(v=>v!==i):[...selected,i];document.getElementById("marketTotal").textContent=selected.reduce((s,j)=>s+marketChoices[j].p,0);document.getElementById("marketCount").textContent=selected.length};area.appendChild(d)})
+}
+function checkMarket(){
+const total=selected.reduce((s,j)=>s+marketChoices[j].p,0),correct=[0,1,2,5],ok=selected.length===4&&total<=45&&correct.every(i=>selected.includes(i));
+document.querySelectorAll(".choice").forEach((d,i)=>{if(correct.includes(i))d.classList.add("correct");else if(selected.includes(i))d.classList.add("wrong");d.onclick=null});
+if(ok){score+=7;feedback("✅ Compra responsable: productos necesarios, locales y dentro del presupuesto. Total: 45 créditos.",true)}else{lose();feedback("💡 Una cesta equilibrada es: manzanas, leche, verduras y pan. Total: 45 créditos.",false)}
+update();document.querySelector(".actions").innerHTML=`<button class="btn" onclick="nextStage()">Ver informe final ➜</button>`
+}
+function renderEnd(){
+progress.style.width="100%";agent.textContent="🏆";help.textContent="Misión completada. Puedes repetirla para mejorar tus decisiones económicas.";
+let medal="🥉",title="Economía estabilizada",msg="Has trabajado presupuesto, producción, publicidad y consumo.";
+if(score>=23){medal="🏆";title="¡Agente de Economía Responsable 2030!";msg="Has tomado decisiones equilibradas, críticas y sostenibles."}
+else if(score>=16){medal="🥈";title="¡Gran gestión económica!";msg="Has resuelto la mayoría de los retos. Un nuevo intento puede llevarte a la máxima insignia."}
+panel.innerHTML=`<div class="end"><div class="big">${medal}</div><h2>${title}</h2><p>Has conseguido <strong>${score} estrellas</strong>.<br>${msg}</p><button class="btn" onclick="location.reload()">Jugar de nuevo</button></div>`;update()
+}
+update();render();
+</script>
+</body>
+</html>
